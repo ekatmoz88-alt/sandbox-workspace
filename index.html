@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kate Motsar — Cinematic Portfolio</title>
+  <meta name="description" content="Technical Writer · Systems Analyst · AI Agent QA — Cinematic Portfolio Experience" />
+  <style>
+    /* ===== RESET ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ===== CINEMATIC INTRO OVERLAY ===== */
+    body.intro-lock {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    #cinematic-intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: #0a0e1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #cinematic-intro-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Scene 1 — Title fade-in */
+    .ci-scene1 {
+      text-align: center;
+      animation: ci-fadeIn 2s ease forwards;
+    }
+
+    .ci-scene1 h1 {
+      font-family: 'Courier New', monospace;
+      font-size: clamp(1.8rem, 5vw, 3.5rem);
+      color: #00F0FF;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+      margin-bottom: 0.5em;
+    }
+
+    .ci-scene1 p {
+      font-family: 'Courier New', monospace;
+      font-size: clamp(0.8rem, 2vw, 1.1rem);
+      color: rgba(255, 255, 255, 0.6);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+
+    /* Scene 2 — Glitch effect */
+    .ci-scene2 {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      animation: ci-scene2-in 1s ease 3s forwards;
+    }
+
+    .ci-scene2 .glitch-text {
+      font-family: 'Courier New', monospace;
+      font-size: clamp(1rem, 3vw, 2rem);
+      color: #fff;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .ci-scene2 .glitch-text span {
+      display: block;
+      animation: ci-glitch 0.3s ease 3.5s forwards;
+    }
+
+    /* Scene 3 — Final reveal */
+    .ci-scene3 {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      opacity: 0;
+      animation: ci-scene3-in 1.5s ease 5s forwards;
+    }
+
+    .ci-scene3 .reveal-role {
+      font-family: 'Courier New', monospace;
+      font-size: clamp(0.9rem, 2.5vw, 1.4rem);
+      color: #00F0FF;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1em;
+    }
+
+    .ci-scene3 .reveal-motto {
+      font-family: 'Courier New', monospace;
+      font-size: clamp(0.7rem, 1.8vw, 1rem);
+      color: rgba(255, 255, 255, 0.5);
+      font-style: italic;
+    }
+
+    /* Scanline effect */
+    .ci-scanlines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 240, 255, 0.02) 2px,
+        rgba(0, 240, 255, 0.02) 4px
+      );
+      animation: ci-scanline-move 8s linear infinite;
+    }
+
+    /* SKIP INTRO button */
+    .ci-skip-btn {
+      position: absolute;
+      bottom: 2rem;
+      right: 2rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.6em 1.4em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 100000;
+    }
+
+    .ci-skip-btn:hover {
+      color: #00F0FF;
+      border-color: #00F0FF;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.3);
+    }
+
+    /* Progress bar */
+    .ci-progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #00F0FF, #7C3AED);
+      width: 0%;
+      animation: ci-progress-fill 8s linear forwards;
+    }
+
+    /* ===== KEYFRAMES ===== */
+    @keyframes ci-fadeIn {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes ci-scene2-in {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes ci-scene3-in {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes ci-glitch {
+      0% { transform: translateX(0); }
+      20% { transform: translateX(-3px); }
+      40% { transform: translateX(3px); }
+      60% { transform: translateX(-1px); }
+      80% { transform: translateX(1px); }
+      100% { transform: translateX(0); }
+    }
+
+    @keyframes ci-scanline-move {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(4px); }
+    }
+
+    @keyframes ci-progress-fill {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+
+    @keyframes ci-overlay-exit {
+      0% { opacity: 1; }
+      100% { opacity: 0; visibility: hidden; }
+    }
+
+    /* ===== PREFERS-REDUCED-MOTION ===== */
+    @media (prefers-reduced-motion: reduce) {
+      #cinematic-intro-overlay {
+        display: none !important;
+      }
+      body.intro-lock {
+        overflow: auto;
+        height: auto;
+      }
+      .ci-scene1,
+      .ci-scene2,
+      .ci-scene3,
+      .ci-scanlines,
+      .ci-progress {
+        animation: none !important;
+      }
+    }
+
+    /* ===== MAIN CONTENT (placeholder) ===== */
+    .main-content {
+      min-height: 100vh;
+      background: #0a0e1a;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      font-family: 'Courier New', monospace;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .main-content h1 {
+      color: #00F0FF;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      margin-bottom: 0.5em;
+    }
+
+    .main-content p {
+      color: rgba(255,255,255,0.7);
+      font-size: 1rem;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body class="intro-lock">
+
+  <!-- ===== CINEMATIC INTRO OVERLAY ===== -->
+  <div id="cinematic-intro-overlay" role="dialog" aria-label="Cinematic Introduction">
+    <div class="ci-scanlines"></div>
+
+    <!-- Scene 1: Title -->
+    <div class="ci-scene1">
+      <h1>KATE MOTSAR</h1>
+      <p>Technical Writer · Systems Analyst · AI Agent QA</p>
+    </div>
+
+    <!-- Scene 2: Glitch keywords -->
+    <div class="ci-scene2">
+      <div class="glitch-text">
+        <span>Code Investigation</span>
+        <span>API Contracts</span>
+        <span>System Architecture</span>
+        <span>Docs-as-Code</span>
+      </div>
+    </div>
+
+    <!-- Scene 3: Final reveal -->
+    <div class="ci-scene3">
+      <div class="reveal-role">Evidence First</div>
+      <div class="reveal-motto">"Make complex systems understandable."</div>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="ci-progress"></div>
+
+    <!-- Skip button -->
+    <button class="ci-skip-btn" id="ci-skip-btn" aria-label="Skip introduction">
+      SKIP INTRO →
+    </button>
+  </div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content">
+    <h1>Kate Motsar</h1>
+    <p>Technical Writer · Systems Analyst · AI Agent QA<br>
+    Evidence first. Make complex systems understandable.</p>
+  </main>
+
+  <!-- ===== INTRO SCRIPT ===== -->
+  <script>
+    (function () {
+      var overlay = document.getElementById('cinematic-intro-overlay');
+      var skipBtn = document.getElementById('ci-skip-btn');
+      var body = document.body;
+      var TOTAL_DURATION = 8000; // ms — matches progress bar animation
+      var dismissed = false;
+
+      function dismissIntro() {
+        if (dismissed) return;
+        dismissed = true;
+        overlay.classList.add('hidden');
+        body.classList.remove('intro-lock');
+        // Remove from DOM after transition
+        setTimeout(function () {
+          if (overlay.parentNode) {
+            overlay.parentNode.removeChild(overlay);
+          }
+        }, 900);
+      }
+
+      // Auto-dismiss after total duration
+      setTimeout(dismissIntro, TOTAL_DURATION);
+
+      // Skip button
+      if (skipBtn) {
+        skipBtn.addEventListener('click', dismissIntro);
+      }
+
+      // Keyboard: Escape to skip
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') dismissIntro();
+      });
+
+      // Respect prefers-reduced-motion (JS fallback)
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        dismissIntro();
+      }
+    })();
+  </script>
+
+</body>
+</html>
